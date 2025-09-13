@@ -93,7 +93,7 @@
 
 ```batch
 # Clone the repository
-git clone https://github.com/yourusername/document-intelligence.git
+git clone https://github.com/sunnyDev93/document-intelligence.git
 cd document-intelligence
 
 # Run with batch script (Recommended)
@@ -104,7 +104,7 @@ start.bat --setup
 
 ```bash
 # Clone and run with Docker
-git clone https://github.com/yourusername/document-intelligence.git
+git clone https://github.com/sunnyDev93/document-intelligence.git
 cd document-intelligence
 docker-compose up
 ```
@@ -229,7 +229,7 @@ If you get "The system cannot find the file specified":
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/document-intelligence.git
+git clone https://github.com/sunnyDev93/document-intelligence.git
 cd document-intelligence
 ```
 
