@@ -1,0 +1,35 @@
+# Core Flask dependencies
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-CORS
+
+# API Documentation (Swagger)
+flask-restx
+Werkzeug
+
+# Database
+SQLAlchemy
+
+# File processing
+PyPDF2
+Pillow
+pytesseract
+
+# PDF processing
+pdfplumber
+PyMuPDF
+
+# AI/LLM integration
+openai
+requests
+
+# Utilities
+python-dateutil
+werkzeug
+
+# Development tools
+python-dotenv
+
+gunicorn==21.2.0
+redis==5.0.0

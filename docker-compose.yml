@@ -1,0 +1,49 @@
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: doc-intel-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:///documents.db
+      - SECRET_KEY=${SECRET_KEY:-secret-key}
+      - CORS_ORIGINS=http://localhost:3000,http://localhost
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - UPLOAD_FOLDER=/app/uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - backend_data:/app/data
+    networks:
+      - doc-intel-network
+    restart: unless-stopped
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: doc-intel-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    networks:
+      - doc-intel-network
+    restart: unless-stopped
+
+networks:
+  doc-intel-network:
+    driver: bridge
+
+volumes:
+  backend_data:
+    driver: local
